@@ -5,6 +5,9 @@ Versions are git tags. While the version is 0.x, the API may change between mino
 
 ## [Unreleased]
 
+- Fixed (2026-11-29): `scripts/test-setup-scripts.sh` read permission bits with the BSD form `stat -f %Lp`, which fails on the
+  Linux CI runner (3 of 72 false failures in the hygiene workflow on v0.2.0). It now uses `stat -c %a` on Linux. Test-only.
+
 ## [0.2.0] - 2026-11-29
 
 First public release, under the Mozilla Public License 2.0. This repository starts here: earlier versions were private and are not

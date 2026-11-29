@@ -220,7 +220,9 @@ new_store() {
     local dir=$1
     MK_SDI_KIT_STORE="$dir" "$SETUP_SDK" "$DOWNLOAD" >/dev/null 2>&1 || echo "test setup: cannot fill the store $dir" >&2
 }
-perm() { stat -f %Lp "$1"; }
+# The permission bits of a path: BSD stat on macOS, GNU stat on Linux (the hosted CI runner; 2026-11-29 its `stat -f` failed).
+# (GNU `stat -f` reads file-system data and prints it for the path before it fails, so the two forms must not be chained.)
+perm() { if [ "$(uname -s)" = Darwin ]; then stat -f %Lp "$1"; else stat -c %a "$1"; fi; }
 
 # 1. A TMP variable from the caller's environment is never touched (not by --check, not by a normal run, not by setup-sdk).
 S1="$WORK/store-env"

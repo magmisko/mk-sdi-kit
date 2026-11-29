@@ -1,0 +1,31 @@
+# Repository hygiene. It cannot build the package: the build needs the Blackmagic DeckLink SDK headers, which may not be redistributed,
+# so they are not available to a hosted runner. Run ./scripts/verify.sh on a Mac with the SDK for the real gate.
+name: hygiene
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No Blackmagic SDK files in the tree or in any commit
+        run: |
+          scripts/check-no-sdk-in-git.sh
+          found="$(git log --all --name-only --pretty=format: | sort -u | grep -E '(^|/)DeckLinkAPI[A-Za-z0-9_]*\.(h|cpp|idl)$|^vendor/decklink-sdk/' || true)"
+          if [ -n "$found" ]; then echo "SDK files in history:"; echo "$found"; exit 1; fi
+      - name: Scripts parse
+        run: |
+          for script in scripts/*.sh; do bash -n "$script"; done
+          python3 -m py_compile scripts/gen-decklink-tables.py
+          python3 -c "import json; json.load(open('vendor/SDK-pin.json'))"
+      - name: Setup scripts (shared store, app setup) against a throw-away kit, store and app
+        run: scripts/test-setup-scripts.sh
+      - name: Secret scan (gitleaks, full history)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks git --log-opts="--all" --no-banner .

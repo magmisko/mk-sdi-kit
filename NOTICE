@@ -1,0 +1,13 @@
+MK SDI Kit (compatible with Blackmagic DeckLink and UltraStudio)
+Copyright (c) 2026 creative studio MK, s.r.o.
+
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with
+this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+The Blackmagic DeckLink SDK is not part of this repository and is not covered by the licence above. scripts/setup-decklink-sdk.sh
+copies the pinned SDK 16.0 files from your own SDK download into vendor/decklink-sdk/, which is git-ignored and must stay so.
+
+v0.2.0 is the first public release. Earlier versions (0.1.x) were private, are not published and are not covered by the MPL 2.0.
+
+Blackmagic Design, DeckLink and UltraStudio are trademarks of Blackmagic Design Pty. Ltd. This project is not affiliated with or
+endorsed by Blackmagic Design.

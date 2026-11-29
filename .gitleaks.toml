@@ -1,0 +1,9 @@
+# gitleaks configuration for MK SDI Kit.
+# vendor/SDK-pin.json holds SHA-256 checksums of the pinned Blackmagic SDK headers (the headers themselves are never committed);
+# gitleaks' generic-api-key rule reads those hex digests as keys. Only that file is allowed; every other rule and path stays on.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "SHA-256 checksums of the pinned DeckLink SDK headers"
+paths = ['''^vendor/SDK-pin\.json$''']

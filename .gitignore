@@ -1,0 +1,6 @@
+.build/
+.swiftpm/
+.DS_Store
+/vendor/decklink-sdk/
+__pycache__/
+/.claude/
